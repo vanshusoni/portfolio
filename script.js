@@ -166,29 +166,36 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         );
 
+// ==================================
+// 7. SKILL CARDS - VISIBILITY FIX
+// ==================================
 
-        // ==================================
-        // 7. SKILL CARDS
-        // ==================================
+if (gsapReady && scrollTriggerReady) {
 
-        if (document.querySelector(".skills-container")) {
+    gsap.fromTo(".skill-card",
 
-            gsap.from(".skill-card", {
+        {
+            y: 40,
+            opacity: 0
+        },
 
-                y: 60,
-                opacity: 0,
-                scale: 0.95,
-                duration: 0.8,
-                stagger: 0.15,
+        {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: "power3.out",
 
-                scrollTrigger: {
-                    trigger: ".skills-container",
-                    start: "top 85%"
-                }
-
-            });
+            scrollTrigger: {
+                trigger: ".skills-container",
+                start: "top 90%",
+                once: true
+            }
 
         }
+    );
+
+}
 
 
         // ==================================
@@ -216,27 +223,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         // ==================================
-        // 9. SERVICE CARDS
-        // ==================================
+// 9. SERVICE CARDS - VISIBILITY FIX
+// ==================================
 
-        if (document.querySelector(".services-container")) {
+if (gsapReady && scrollTriggerReady) {
 
-            gsap.from(".service-card", {
+    gsap.fromTo(".service-card",
 
-                y: 60,
-                opacity: 0,
-                scale: 0.95,
-                duration: 0.8,
-                stagger: 0.15,
+        {
+            y: 40,
+            opacity: 0
+        },
 
-                scrollTrigger: {
-                    trigger: ".services-container",
-                    start: "top 85%"
-                }
+        {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: "power3.out",
 
-            });
+            scrollTrigger: {
+                trigger: ".services-container",
+                start: "top 90%",
+                once: true
+            }
 
         }
+    );
+
+}
 
 
         // ==================================
