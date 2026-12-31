@@ -557,104 +557,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // 18. CONTACT FORM
     // ======================================
 
-    const contactForm = document.getElementById("contactForm");
-
-    if (contactForm) {
-
-        contactForm.addEventListener("submit", async function(event) {
-
-            event.preventDefault();
-
-            const submitButton = contactForm.querySelector(
-                "button[type='submit']"
-            );
-
-            if (!submitButton) {
-
-                console.error("Contact form submit button not found.");
-
-                return;
-
-            }
-
-            if (!contactForm.action) {
-
-                alert("Contact form URL is missing.");
-
-                return;
-
-            }
-
-            const originalText = submitButton.innerHTML;
-
-            submitButton.disabled = true;
-
-            submitButton.innerHTML = `
-                Sending...
-                <i class="fas fa-spinner fa-spin"></i>
-            `;
-
-
-            try {
-
-                const response = await fetch(contactForm.action, {
-
-                    method: "POST",
-
-                    body: new FormData(contactForm),
-
-                    headers: {
-                        "Accept": "application/json"
-                    }
-
-                });
-
-
-                if (!response.ok) {
-
-                    throw new Error("Message submission failed.");
-
-                }
-
-
-                contactForm.reset();
-
-                submitButton.innerHTML = `
-                    Message Sent!
-                    <i class="fas fa-check"></i>
-                `;
-
-                alert(
-                    "Thank you! Your message has been sent successfully."
-                );
-
-
-                setTimeout(() => {
-
-                    submitButton.innerHTML = originalText;
-
-                    submitButton.disabled = false;
-
-                }, 3000);
-
-
-            } catch (error) {
-
-                console.error("Contact Form Error:", error);
-
-                alert(
-                    "Message send nahi hua. Please try again."
-                );
-
-                submitButton.innerHTML = originalText;
-
-                submitButton.disabled = false;
-
-            }
-
-        });
-
-    }
+    // FormSubmit handles form submission through HTML.
+    // No JavaScript submit handler is required.
 
 
     // ======================================
@@ -671,6 +575,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+
+    // ======================================
+    // 20. CONSOLE MESSAGE
+    // ======================================
 
     console.log(
         "VANSH SONI PORTFOLIO - JAVASCRIPT LOADED SUCCESSFULLY"
