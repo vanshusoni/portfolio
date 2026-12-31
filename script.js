@@ -585,3 +585,27 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
 });
+// ======================================
+// CONTACT FORM SUCCESS MESSAGE
+// ======================================
+
+const urlParams = new URLSearchParams(window.location.search);
+
+if (urlParams.get("success") === "true") {
+
+    const formMessage = document.getElementById("formMessage");
+
+    if (formMessage) {
+        formMessage.textContent =
+            "Your message has been sent successfully!";
+
+        formMessage.style.color = "#22c55e";
+    }
+
+    window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname
+    );
+
+}
