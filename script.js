@@ -1,6 +1,7 @@
 // ==========================================
 // VANSH SONI - FUTURISTIC PORTFOLIO 2027
 // PREMIUM GSAP ANIMATION SYSTEM
+// CLEAN & OPTIMIZED JAVASCRIPT
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -149,7 +150,6 @@ document.addEventListener("DOMContentLoaded", function () {
             heading => {
 
                 gsap.from(heading, {
-
                     y: 50,
                     opacity: 0,
                     duration: 0.9,
@@ -171,7 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // 7. SKILL CARDS
         // ==================================
 
-        if (document.querySelector(".skills-grid")) {
+        if (document.querySelector(".skills-container")) {
 
             gsap.from(".skill-card", {
 
@@ -182,7 +182,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 stagger: 0.15,
 
                 scrollTrigger: {
-                    trigger: ".skills-grid",
+                    trigger: ".skills-container",
                     start: "top 85%"
                 }
 
@@ -195,7 +195,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // 8. PROJECT CARDS
         // ==================================
 
-        if (document.querySelector(".projects-grid")) {
+        if (document.querySelector(".projects-container")) {
 
             gsap.from(".project-card", {
 
@@ -206,7 +206,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 stagger: 0.15,
 
                 scrollTrigger: {
-                    trigger: ".projects-grid",
+                    trigger: ".projects-container",
                     start: "top 85%"
                 }
 
@@ -219,7 +219,7 @@ document.addEventListener("DOMContentLoaded", function () {
         // 9. SERVICE CARDS
         // ==================================
 
-        if (document.querySelector(".services-grid")) {
+        if (document.querySelector(".services-container")) {
 
             gsap.from(".service-card", {
 
@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 stagger: 0.15,
 
                 scrollTrigger: {
-                    trigger: ".services-grid",
+                    trigger: ".services-container",
                     start: "top 85%"
                 }
 
@@ -245,23 +245,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (document.querySelector(".about-content")) {
 
-            gsap.from(".about-text", {
+            gsap.from(".about-content", {
 
-                x: -60,
-                opacity: 0,
-                duration: 1,
-
-                scrollTrigger: {
-                    trigger: ".about-content",
-                    start: "top 80%"
-                }
-
-            });
-
-
-            gsap.from(".about-highlight", {
-
-                x: 60,
+                x: -40,
                 opacity: 0,
                 duration: 1,
 
@@ -279,9 +265,9 @@ document.addEventListener("DOMContentLoaded", function () {
         // 11. CONTACT SECTION
         // ==================================
 
-        if (document.querySelector(".contact-content")) {
+        if (document.querySelector(".contact-container")) {
 
-            gsap.from(".contact-content", {
+            gsap.from(".contact-container", {
 
                 y: 70,
                 opacity: 0,
@@ -289,7 +275,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 duration: 1,
 
                 scrollTrigger: {
-                    trigger: ".contact",
+                    trigger: ".contact-container",
                     start: "top 85%"
                 }
 
@@ -381,7 +367,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     x: x * 0.15,
                     y: y * 0.15,
                     duration: 0.3,
-                    ease: "power2.out"
+                    ease: "power2.out",
+                    overwrite: "auto"
 
                 });
 
@@ -395,7 +382,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     x: 0,
                     y: 0,
                     duration: 0.5,
-                    ease: "power2.out"
+                    ease: "power2.out",
+                    overwrite: "auto"
 
                 });
 
@@ -461,8 +449,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-
-        // Close menu after clicking navigation link
 
         navLinks.querySelectorAll("a").forEach(link => {
 
@@ -543,7 +529,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // 17. FOOTER COPYRIGHT YEAR
     // ======================================
 
-    const footer = document.querySelector(".footer p");
+    const footer = document.querySelector(".footer-bottom p");
 
     if (footer) {
 
@@ -554,11 +540,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ======================================
-    // 18. CONTACT FORM
+    // 18. CONTACT FORM SUCCESS MESSAGE
     // ======================================
 
-    // FormSubmit handles form submission through HTML.
-    // No JavaScript submit handler is required.
+    const urlParams = new URLSearchParams(window.location.search);
+
+    if (urlParams.get("success") === "true") {
+
+        const formMessage = document.getElementById("formMessage");
+
+        if (formMessage) {
+
+            formMessage.textContent =
+                "Your message has been sent successfully!";
+
+            formMessage.style.color = "#22c55e";
+
+        }
+
+        window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+        );
+
+    }
 
 
     // ======================================
@@ -585,27 +591,3 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
 });
-// ======================================
-// CONTACT FORM SUCCESS MESSAGE
-// ======================================
-
-const urlParams = new URLSearchParams(window.location.search);
-
-if (urlParams.get("success") === "true") {
-
-    const formMessage = document.getElementById("formMessage");
-
-    if (formMessage) {
-        formMessage.textContent =
-            "Your message has been sent successfully!";
-
-        formMessage.style.color = "#22c55e";
-    }
-
-    window.history.replaceState(
-        {},
-        document.title,
-        window.location.pathname
-    );
-
-}
